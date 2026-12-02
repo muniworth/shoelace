@@ -290,6 +290,11 @@ export default class SlPopup extends ShoelaceElement {
         this.removeAttribute('data-current-placement');
         this.style.removeProperty('--auto-size-available-width');
         this.style.removeProperty('--auto-size-available-height');
+        // The bridge shows on reopening before a frame recomputes it, so it starts empty; updateHoverBridge skips closed popups so a late frame can't refill it.
+        for (const corner of ['top-left', 'top-right', 'bottom-left', 'bottom-right']) {
+          this.style.removeProperty(`--hover-bridge-${corner}-x`);
+          this.style.removeProperty(`--hover-bridge-${corner}-y`);
+        }
         requestAnimationFrame(() => resolve());
       } else {
         resolve();
@@ -472,7 +477,7 @@ export default class SlPopup extends ShoelaceElement {
   }
 
   private updateHoverBridge = () => {
-    if (this.hoverBridge && this.anchorEl) {
+    if (this.hoverBridge && this.anchorEl && this.active) {
       const anchorRect = this.anchorEl.getBoundingClientRect();
       const popupRect = this.popup.getBoundingClientRect();
       const isVertical = this.placement.includes('top') || this.placement.includes('bottom');
