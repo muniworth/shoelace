@@ -1,4 +1,5 @@
 import { classMap } from 'lit/directives/class-map.js';
+import { autocorrectAttribute, autocorrectConverter } from '../../internal/autocorrect.js';
 import { defaultValue } from '../../internal/default-value.js';
 import { FormControlController } from '../../internal/form.js';
 import { HasSlotController } from '../../internal/slot.js';
@@ -104,7 +105,7 @@ export default class SlTextarea extends ShoelaceElement implements ShoelaceFormC
   @property() autocapitalize: 'off' | 'none' | 'on' | 'sentences' | 'words' | 'characters';
 
   /** Indicates whether the browser's autocorrect feature is on or off. */
-  @property() autocorrect: string;
+  @property({ converter: autocorrectConverter }) autocorrect: boolean;
 
   /**
    * Specifies what permission the browser has to provide assistance in filling out form field values. Refer to
@@ -361,7 +362,7 @@ export default class SlTextarea extends ShoelaceElement implements ShoelaceFormC
               minlength=${ifDefined(this.minlength)}
               maxlength=${ifDefined(this.maxlength)}
               autocapitalize=${ifDefined(this.autocapitalize)}
-              autocorrect=${ifDefined(this.autocorrect)}
+              autocorrect=${ifDefined(autocorrectAttribute(this.autocorrect))}
               ?autofocus=${this.autofocus}
               spellcheck=${ifDefined(this.spellcheck)}
               enterkeyhint=${ifDefined(this.enterkeyhint)}

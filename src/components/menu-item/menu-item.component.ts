@@ -60,7 +60,7 @@ export default class SlMenuItem extends ShoelaceElement {
   @property({ type: Boolean, reflect: true }) checked = false;
 
   /** A unique value to store in the menu item. This can be used as a way to identify menu items when selected. */
-  @property() value = '';
+  public value: bigint | boolean | number | string | symbol;
 
   /** Draws the menu item in a loading state. */
   @property({ type: Boolean, reflect: true }) loading = false;
