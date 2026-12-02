@@ -90,6 +90,9 @@ export default class SlTreeItem extends ShoelaceElement {
   /** Enables lazy loading behavior. */
   @property({ type: Boolean, reflect: true }) lazy = false;
 
+  /** A unique value to store. This can be used as a way to identify items when selected. */
+  public value: unknown;
+
   @query('slot:not([name])') defaultSlot: HTMLSlotElement;
   @query('slot[name=children]') childrenSlot: HTMLSlotElement;
   @query('.tree-item__item') itemElement: HTMLDivElement;
